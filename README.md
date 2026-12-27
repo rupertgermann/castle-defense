@@ -4,11 +4,19 @@ Castle Defense is a browser tower-defense game built with Three.js. Defend the g
 
 **[Play Castle Defense in your browser](https://rupertgermann.github.io/castle-defense/)** — no installation required.
 
+## Local checks before pushing
+
+Use Node.js 24 and install the [pre-push hook](.githooks/pre-push) once per clone. If you already have a pre-push hook, combine the two before installing.
+
+```sh
+install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
+```
+
+For each branch you push, the hook installs the locked build dependencies in a temporary copy of the commit. It runs the build, scheduler, siege and tower checks, then builds the standalone game. A failure stops the push. Your working files and local build stay untouched.
+
 ## Publish to GitHub Pages
 
-Pull requests targeting `master` run the build, scheduler, siege, and tower checks and build the game from source. They do not upload a Pages artifact or deploy. Each pull request has its own concurrency group, separate from publication.
-
-Every push to `master` runs the same checks and build, then publishes the game to [GitHub Pages](https://rupertgermann.github.io/castle-defense/). A failed check or build prevents deployment, so the previous version stays online.
+Pull requests skip GitHub Actions. Each push to `master` runs the same checks, builds the game and publishes it to [GitHub Pages](https://rupertgermann.github.io/castle-defense/) in one job. If a check or the build fails, the previous version stays online.
 
 The [deployment workflow](.github/workflows/pages.yml) publishes only the generated game as `index.html`. To republish manually, run **Deploy game to GitHub Pages** from the repository's **Actions** tab with `master` selected.
 
