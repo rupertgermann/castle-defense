@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+while read -r local_ref local_oid remote_ref remote_oid; do
+  case "$remote_ref" in
+    refs/heads/*) ;;
+    *) continue ;;
+  esac
+  [ "$local_ref" != "(delete)" ] || continue
+
+  # Test the commit being sent, even when the working tree has other edits.
+  (
+    dir=$(mktemp -d)
+    trap 'rm -rf "$dir"' EXIT
+    git archive "$local_oid" | tar -x -C "$dir"
+    cd "$dir"
+    npm ci --prefix work --omit=dev --prefer-offline --no-audit --no-fund
+    node work/build-test.mjs
+    node work/perf-scheduler-test.mjs
+    node work/siege-test.mjs
+    node work/towers-test.mjs
+    node work/build.mjs
+  ) </dev/null
+done
