@@ -18,7 +18,7 @@ For each branch you push, the hook installs the locked build dependencies in a t
 
 Pull requests skip GitHub Actions. Each push to `master` runs the same checks, builds the game and publishes it to [GitHub Pages](https://rupertgermann.github.io/castle-defense/) in one job. If a check or the build fails, the previous version stays online.
 
-The [deployment workflow](.github/workflows/pages.yml) publishes only the generated game as `index.html`. To republish manually, run **Deploy game to GitHub Pages** from the repository's **Actions** tab with `master` selected.
+The [deployment workflow](.github/workflows/pages.yml) publishes the generated game as `index.html` and the link preview image `docs/social.jpg` as `social.jpg`. To republish manually, run **Deploy game to GitHub Pages** from the repository's **Actions** tab with `master` selected.
 
 ## Gameplay gallery
 
